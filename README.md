@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **本项目已于 2026 年 12 月 24 日停止维护。** DeepSeek 已推出[官方 Harness 桌面端](https://www.deepseek.com/harness/)，建议新用户从官网下载安装。
+>
+> [v0.1.14](https://github.com/Icather/dsh-clean-desktop-shell/releases/tag/v0.1.14) 是最后一个发布版。源码和[历史版本](https://github.com/Icather/dsh-clean-desktop-shell/releases)保留供查阅，以下文档仅适用于旧版。项目不再提供功能更新、兼容性适配或安全修复。
+
 <div align="center">
 
 # dsh-clean-desktop-shell
@@ -15,7 +20,6 @@
 [![Contributors](https://img.shields.io/github/contributors/Icather/dsh-clean-desktop-shell?color=blueviolet)](https://github.com/Icather/dsh-clean-desktop-shell/graphs/contributors)
 [![npm downloads](https://img.shields.io/npm/dt/dsh-clean-desktop-shell?logo=npm&color=cb3837&label=npm%20downloads)](https://www.npmjs.com/package/dsh-clean-desktop-shell)
 [![Installs](https://img.shields.io/github/downloads/Icather/dsh-clean-desktop-shell/total?logo=github&color=2ea043&label=installs)](https://github.com/Icather/dsh-clean-desktop-shell/releases)
-[![Clones](https://img.shields.io/badge/clones-304%20%2F%2014d-8957E5?logo=github&label=clones)](https://github.com/Icather/dsh-clean-desktop-shell)
 
 </div>
 
@@ -80,7 +84,6 @@ v0.1.7 修复了插件形态在 macOS 上无法定位 `Electron.app` 路径的�
 
 - **.dmg 安装包未签名、未公证**：Apple 要求年度开发者计划（$99/年）才能给安装包签名+公证。首次打开 .dmg 里的应用，很可能提示「已损坏，无法打开」或「无法验证开发者」。这不是应用本身损坏，是 Gatekeeper 拦截了未签名应用。
   - 临时解决：`xattr -cr "/Applications/DSH Clean Desktop Shell.app"`，然后右键 → 打开。
-  - 长期解决：需要一位有 Apple Developer 账号的 Mac 合作者协助签名/公证，或长期把 .dmg 安装体验写为「需要右键打开 / 执行 xattr」。
 - **Electron.app 解压后的可执行位、quarantine 扩展属性等**只有真机能确认行为是否完全正确。
 - **如果窗口还是没弹出来**：启动失败时会把诊断信息写到 DSH home 下的 `desktop-shell-launch.log`：
 
@@ -88,9 +91,7 @@ v0.1.7 修复了插件形态在 macOS 上无法定位 `Electron.app` 路径的�
   cat "${DSH_HOME:-$HOME/.dsh}/desktop-shell-launch.log"
   ```
 
-  把内容贴到 Issue 即可——里面记录了平台、架构、Node 版本、DSH home、运行时目录和具体报错。没有界面时，这是唯一能回传的信息。
-
-诚挚邀请有 Mac 环境、愿意一起打磨的同学参与：能帮忙验证安装流程、补充签名配置、或者把开机自启/登录项做进 Electron 托盘，欢迎直接提 PR 或在 Issue 里 @ 我，我会把你加入 [CONTRIBUTORS.md](./CONTRIBUTORS.md)。
+  你可以在本机查看日志中的平台、架构、Node 版本、DSH 主目录、运行时目录和具体报错。
 
 ## 安全与权限：它到底做了什么
 
@@ -227,7 +228,7 @@ Unblock-File -Path "$env:USERPROFILE\Downloads\DSH-Clean-Desktop-Shell-Setup-*.e
 
 安装包由 GitHub Actions 从本仓库源码自动构建（见 `.github/workflows/build.yml`），代码完全开源可审阅。如仍有疑虑，可自行 `git clone` 后按「开发」一节本地构建比对，或稍等下载量积累——SmartScreen 信誉度上去后警告会自动消失。
 
-> 说明：代码签名证书（EV 或 Azure Trusted Signing）可以彻底消除这个警告，但需要付费且对个人开源维护者不划算。本仓库会在条件允许时考虑接入签名。
+> 本项目发布的 Windows 安装包未签名。
 
 ## 架构
 
@@ -359,11 +360,8 @@ test -n "$ELECTRON" && "$ELECTRON" --user-data-dir="$(mktemp -d)" scripts/selfte
 ### 0.1.0
 - 初始版本：Electron 壳骨架，系统托盘/单实例，DSH 插件挂载。
 
-## 贡献
-
-欢迎任何形式的贡献——修 bug、加功能、改进文档都行。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)（含项目结构、开发约定、提交规范、PR 流程），并遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。安全漏洞请走 [SECURITY.md](SECURITY.md) 的私密报告流程。
-
 ## 致谢
 
+- 感谢[所有贡献者](./CONTRIBUTORS.md)和使用者，特别感谢 [@vincentguiling](https://github.com/vincentguiling) 在 [#10](https://github.com/Icather/dsh-clean-desktop-shell/issues/10) 中定位 Windows 快捷方式问题并提出修复方案。我们已在本地验证该方案，v0.1.14 未包含这项修复。
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) —— 内核本体。
 - 架构参考 [Hermes Agent Desktop](https://github.com/NousResearch/hermes-agent) 的壳/内核分离设计。

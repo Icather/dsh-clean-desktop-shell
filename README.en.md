@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Maintenance ended on December 24, 2026.** DeepSeek now offers an [official Harness desktop app](https://www.deepseek.com/harness/en/). We recommend it for new installations.
+>
+> [v0.1.14](https://github.com/Icather/dsh-clean-desktop-shell/releases/tag/v0.1.14) was the final release. The source and [past releases](https://github.com/Icather/dsh-clean-desktop-shell/releases) remain available for reference. The instructions below cover the legacy plugin. There will be no further feature, compatibility, or security updates.
+
 <div align="center">
 
 # dsh-clean-desktop-shell
@@ -15,7 +20,6 @@ Does exactly one thing: wraps your already-configured DSH Web in a clean native 
 [![Contributors](https://img.shields.io/github/contributors/Icather/dsh-clean-desktop-shell?color=blueviolet)](https://github.com/Icather/dsh-clean-desktop-shell/graphs/contributors)
 [![npm downloads](https://img.shields.io/npm/dt/dsh-clean-desktop-shell?logo=npm&color=cb3837&label=npm%20downloads)](https://www.npmjs.com/package/dsh-clean-desktop-shell)
 [![Installs](https://img.shields.io/github/downloads/Icather/dsh-clean-desktop-shell/total?logo=github&color=2ea043&label=installs)](https://github.com/Icather/dsh-clean-desktop-shell/releases)
-[![Clones](https://img.shields.io/badge/clones-304%20%2F%2014d-8957E5?logo=github&label=clones)](https://github.com/Icather/dsh-clean-desktop-shell)
 
 </div>
 
@@ -86,8 +90,6 @@ following in person:
   or "cannot be verified".
   - Workaround: run `xattr -cr "/Applications/DSH Clean Desktop Shell.app"`,
     then right-click the app and choose Open.
-  - Long-term fix: a Mac co-maintainer with an Apple Developer account can help
-    set up signed + notarized builds.
 - Post-extract executable bits and quarantine extended attributes can only be
   confirmed on real hardware.
 - **If the window still does not appear**: a failed launch writes diagnostics
@@ -97,13 +99,7 @@ following in person:
   cat "${DSH_HOME:-$HOME/.dsh}/desktop-shell-launch.log"
   ```
 
-  Paste the contents into an issue — it records platform, arch, Node version,
-  DSH home, runtime directory and the exact error. With no window on screen,
-  this is the only thing that can tell us what went wrong.
-
-If you have a Mac and want to co-maintain macOS support (test the .dmg, set up
-signing, or add a launch-at-login tray item), PRs and verified issues are very
-welcome. You will be added to [CONTRIBUTORS.md](./CONTRIBUTORS.md).
+  Check this file locally for the platform, architecture, Node version, DSH home, runtime directory, and launch error.
 
 ## Security & permissions: what it actually does
 
@@ -247,7 +243,7 @@ Or bulk-unblock via PowerShell:
 Unblock-File -Path "$env:USERPROFILE\Downloads\DSH-Clean-Desktop-Shell-Setup-*.exe"
 ```
 
-> A code signing certificate (EV or Azure Trusted Signing) would remove this warning entirely, but it costs money and is rarely worth it for individual open-source maintainers. We may adopt signing when the project allows.
+> The Windows installers published here are unsigned.
 
 ## Architecture
 
@@ -418,11 +414,8 @@ This entry exercises recovery boundaries using a temporary non-executable file a
 ### 0.1.0
 - Initial release: Electron shell skeleton, system tray / single instance, DSH plugin mounting.
 
-## Contributing
-
-Contributions of any kind are welcome — bug fixes, features, docs. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first (project layout, dev conventions, commit style, PR flow) and follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Security issues: report privately via [SECURITY.md](SECURITY.md).
-
 ## Credits
 
+- Thank you to everyone who used or [contributed to this project](./CONTRIBUTORS.md). Special thanks to [@vincentguiling](https://github.com/vincentguiling) for diagnosing the Windows shortcut bug and proposing a fix in [#10](https://github.com/Icather/dsh-clean-desktop-shell/issues/10). We verified the fix locally. It is not included in v0.1.14.
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — the core.
 - Architecture inspired by [Hermes Agent Desktop](https://github.com/NousResearch/hermes-agent)'s shell/core separation.
